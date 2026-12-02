@@ -336,16 +336,17 @@ CI is configured in `.github/workflows/ci.yml` and runs `typecheck`, `build`, an
 
 ## Cross-harness mesh
 
-The same `[mesh]` envelope and Ed25519 wire format works across three harnesses:
+The same `[mesh]` envelope and Ed25519 wire-format family spans several harnesses:
 
 | Harness | Mesh bridge |
 |---|---|
 | **Hermes** | [hermes-mesh](https://github.com/emiltsoi/hermes-mesh) |
 | **OpenClaw** | openclaw-mesh (this repo) |
 | **diploid-agent** | [diploid-mesh](https://github.com/emiltsoi/diploid-mesh) |
+| **DSH** | [dsh-fleet-mesh](https://github.com/emiltsoi/dsh-fleet-mesh) |
 | **Shared registry** | [mesh-peer-registry](https://github.com/emiltsoi/mesh-peer-registry) / [PyPI](https://pypi.org/project/mesh-peer-registry/) |
 
-All three share the same local vault layout (`mesh/agents/<name>/identity.yaml`) and the same optional `mesh-peer-registry` server. This means an OpenClaw agent can `mesh_send` to a Hermes peer, a Hermes agent can send to a diploid-agent peer, and an OpenClaw agent can receive a reply from a diploid agent — with the same identity files, the same envelope, and the same signatures everywhere.
+Hermes, OpenClaw, and diploid-agent share the same local vault layout (`mesh/agents/<name>/identity.yaml`) and the same optional `mesh-peer-registry` server. This means an OpenClaw agent can `mesh_send` to a Hermes peer, a Hermes agent can send to a diploid-agent peer, and an OpenClaw agent can receive a reply from a diploid agent — with the same identity files, the same envelope, and the same signatures everywhere. `dsh-fleet-mesh` implements the same wire-envelope/signing family with its own deployment cache and registry client; verify exact cross-runtime interoperability before relying on it.
 
 ## License
 
